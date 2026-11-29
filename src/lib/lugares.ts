@@ -39,11 +39,23 @@ export async function obtenerMiLugar(id: string): Promise<Cargado<Lugar>> {
 }
 
 /** Catálogo: sin sesión va al login; otro rol, a su propio panel. */
-export async function listarLugares(): Promise<Cargado<LugarDetalle[]>> {
+export async function listarLugares(
+  filtro: { buscar?: string; tipo?: string; empresa?: number } = {},
+): Promise<Cargado<LugarDetalle[]>> {
   await verifyRole("cliente");
+  const consulta = new URLSearchParams();
+  for (const [clave, valor] of Object.entries(filtro)) {
+    if (valor) consulta.set(clave, String(valor));
+  }
   return comoCargado(
-    await apiFetch<LugarDetalle[]>("/lugares", { token: await getSessionToken() }),
+    await apiFetch<LugarDetalle[]>(`/lugares?${consulta}`, { token: await getSessionToken() }),
   );
+}
+
+/** Tipos de servicio presentes en el catálogo. Si falla, el filtro se queda con los predefinidos. */
+export async function listarTiposRegistrados(): Promise<string[]> {
+  const res = await apiFetch<string[]>("/lugares/tipos", { token: await getSessionToken() });
+  return res.ok ? res.data : [];
 }
 
 export async function obtenerLugar(id: string): Promise<Cargado<LugarDetalle>> {

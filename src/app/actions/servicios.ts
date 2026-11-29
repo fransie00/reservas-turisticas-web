@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { apiFetch, type ApiResult } from "@/lib/api";
 import { deleteSession, getSessionToken } from "@/lib/session";
+import { OTRO } from "@/lib/tipos-servicio";
 import type { EstadoServicio } from "@/lib/types";
 import type { FormState } from "./auth";
 
@@ -46,6 +47,7 @@ export async function guardarServicio(
     body: {
       lugar_id: numero("lugar_id"),
       nombre: texto("nombre"),
+      tipo: texto("tipo") === OTRO ? texto("tipo_otro") : texto("tipo"),
       descripcion: texto("descripcion"),
       // Sin horas ni minutos queda en 0 y la API responde que debe ser mayor que cero.
       duracion_minutos: (horas ?? 0) * 60 + (minutos ?? 0),

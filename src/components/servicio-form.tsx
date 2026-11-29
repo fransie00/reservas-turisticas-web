@@ -5,6 +5,7 @@ import { startTransition, useActionState } from "react";
 import { guardarServicio } from "@/app/actions/servicios";
 import type { Servicio } from "@/lib/types";
 import { Field, FormErrors, SubmitButton } from "./form-ui";
+import { TipoServicioCampo } from "./tipo-servicio-campo";
 
 const control =
   "rounded-md border border-cafe-300 bg-background px-3 py-2 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary dark:border-cafe-700";
@@ -36,6 +37,7 @@ export function ServicioForm({ servicio, lugares }: { servicio?: Servicio; lugar
         </select>
       </div>
       <Field id="nombre" label="Nombre" defaultValue={servicio?.nombre} maxLength={150} required />
+      <TipoServicioCampo valor={servicio?.tipo} className={control} />
       <div className="flex flex-col gap-1">
         <label htmlFor="descripcion" className="text-sm font-medium">Descripción</label>
         <textarea id="descripcion" name="descripcion" rows={4} maxLength={2000} required defaultValue={servicio?.descripcion} className={control} />
