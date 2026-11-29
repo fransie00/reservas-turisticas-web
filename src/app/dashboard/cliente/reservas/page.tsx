@@ -7,6 +7,7 @@ import { Volver } from "@/components/volver";
 import { verifyRole } from "@/lib/dal";
 import { formatoFecha } from "@/lib/formato";
 import { listarMisReservas } from "@/lib/reservas";
+import { mostrarTelefono } from "@/lib/telefono";
 
 export const metadata = { title: "Mis reservas" };
 
@@ -75,7 +76,7 @@ async function MisReservas() {
                     <p className="mt-2">
                       Contacta a la empresa:{" "}
                       <a href={`mailto:${r.empresa.contacto.email}`} className="font-semibold underline">{r.empresa.contacto.email}</a>
-                      {r.empresa.contacto.telefono && <> · <a href={`tel:${r.empresa.contacto.telefono}`} className="font-semibold underline">{r.empresa.contacto.telefono}</a></>}
+                      {r.empresa.contacto.telefono && <> · <a href={`tel:${r.empresa.contacto.telefono}`} className="font-semibold underline">{mostrarTelefono(r.empresa.contacto.telefono)}</a></>}
                     </p>
                   )}
                 </div>

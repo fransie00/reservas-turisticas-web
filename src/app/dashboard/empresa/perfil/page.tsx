@@ -16,7 +16,7 @@ export default function PerfilEmpresaPage() {
 }
 
 async function PerfilEmpresa() {
-  await verifyRole("empresa");
+  const user = await verifyRole("empresa");
   const res = await obtenerMiEmpresa();
 
   return (
@@ -47,7 +47,7 @@ async function PerfilEmpresa() {
               Para publicar tus servicios, completa los datos de tu empresa. Un administrador revisará tu solicitud y debe aceptarla.
             </p>
           )}
-          <EmpresaForm empresa={res.data} />
+          <EmpresaForm empresa={res.data} telefono={user.telefono} />
         </>
       )}
     </div>

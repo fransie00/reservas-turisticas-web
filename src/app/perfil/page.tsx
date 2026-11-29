@@ -1,6 +1,8 @@
 import { Suspense } from "react";
+import { PerfilForm } from "@/components/perfil-form";
 import { Volver } from "@/components/volver";
 import { verifySession } from "@/lib/dal";
+import { mostrarTelefono } from "@/lib/telefono";
 
 export const metadata = { title: "Mi perfil" };
 
@@ -23,17 +25,21 @@ async function DatosPerfil() {
     ["Nombre", user.nombre_completo],
     ["RUT", user.rut],
     ["Email", user.email],
+    ["Teléfono", user.telefono ? mostrarTelefono(user.telefono) : "No informado"],
     ["Rol", user.rol],
   ];
 
   return (
-    <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 rounded-lg border border-cafe-200 p-5 dark:border-cafe-800">
-      {filas.map(([etiqueta, valor]) => (
-        <div key={etiqueta} className="contents">
-          <dt className="text-sm text-cafe-500">{etiqueta}</dt>
-          <dd className="font-medium">{valor}</dd>
-        </div>
-      ))}
-    </dl>
+    <div className="flex flex-col gap-6">
+      <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 rounded-lg border border-cafe-200 p-5 dark:border-cafe-800">
+        {filas.map(([etiqueta, valor]) => (
+          <div key={etiqueta} className="contents">
+            <dt className="text-sm text-cafe-500">{etiqueta}</dt>
+            <dd className="font-medium">{valor}</dd>
+          </div>
+        ))}
+      </dl>
+      <PerfilForm telefono={user.telefono} />
+    </div>
   );
 }

@@ -5,6 +5,7 @@ export interface Usuario {
   rut: string;
   nombre_completo: string;
   email: string;
+  telefono: string | null;
   rol: RolNombre;
   activo: boolean;
 }
@@ -38,6 +39,8 @@ export interface Lugar {
   direccion: string;
   ciudad: string;
   capacidad: number;
+  /** El propio del lugar; null = se muestra el de la empresa. */
+  telefono: string | null;
   imagenes: { id: number; url: string }[];
 }
 

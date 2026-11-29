@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { register } from "@/app/actions/auth";
+import { CampoTelefono } from "./campo-telefono";
 import { Field, FormErrors, SubmitButton } from "./form-ui";
 
 export function RegisterForm() {
@@ -14,7 +15,7 @@ export function RegisterForm() {
       <Field id="nombre_completo" label="Nombre completo" autoComplete="name" defaultValue={v?.nombre_completo} required />
       <Field id="rut" label="RUT" placeholder="12345678-5" defaultValue={v?.rut} required />
       <Field id="email" label="Email" type="email" autoComplete="email" defaultValue={v?.email} required />
-      <Field id="telefono" label="Teléfono (opcional)" type="tel" autoComplete="tel" defaultValue={v?.telefono} />
+      <CampoTelefono defaultValue={v?.telefono} />
       <div className="flex flex-col gap-1">
         <label htmlFor="rol" className="text-sm font-medium">Tipo de cuenta</label>
         <select

@@ -8,6 +8,7 @@ import { formatoFecha } from "@/lib/formato";
 import { verificarEmpresaAprobada } from "@/lib/lugares";
 import { listarSolicitudes } from "@/lib/solicitudes";
 import type { Solicitud } from "@/lib/types";
+import { mostrarTelefono } from "@/lib/telefono";
 
 export const metadata = { title: "Solicitudes" };
 
@@ -66,7 +67,7 @@ function Tarjeta({ solicitud: s }: { solicitud: Solicitud }) {
           <h2 className="font-semibold">{s.cliente.nombre_completo}</h2>
           <p className="text-sm text-cafe-500">
             RUT {s.cliente.rut} · <a href={`mailto:${s.cliente.email}`} className="underline">{s.cliente.email}</a>
-            {s.cliente.telefono && <> · <a href={`tel:${s.cliente.telefono}`} className="underline">{s.cliente.telefono}</a></>}
+            {s.cliente.telefono && <> · <a href={`tel:${s.cliente.telefono}`} className="underline">{mostrarTelefono(s.cliente.telefono)}</a></>}
           </p>
         </div>
         <EstadoReservaBadge estado={s.estado} />

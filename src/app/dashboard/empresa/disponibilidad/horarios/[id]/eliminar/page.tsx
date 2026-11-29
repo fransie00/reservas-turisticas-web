@@ -8,6 +8,7 @@ import { filtroServicio } from "@/lib/filtro-servicio";
 import { formatoFecha } from "@/lib/formato";
 import { listarHorarios, verImpacto } from "@/lib/horarios";
 import { verificarEmpresaAprobada } from "@/lib/lugares";
+import { mostrarTelefono } from "@/lib/telefono";
 
 export const metadata = { title: "Eliminar horario" };
 
@@ -59,7 +60,7 @@ async function Eliminar({ params, searchParams }: Pick<Props, "params" | "search
                 <p>{r.servicio} · {formatoFecha(r.fecha)} · {r.hora_inicio} · {r.estado}</p>
                 <p className="text-cafe-500">
                   <a href={`mailto:${r.cliente.email}`} className="text-accent hover:underline">{r.cliente.email}</a>
-                  {r.cliente.telefono && <> · <a href={`tel:${r.cliente.telefono}`} className="text-accent hover:underline">{r.cliente.telefono}</a></>}
+                  {r.cliente.telefono && <> · <a href={`tel:${r.cliente.telefono}`} className="text-accent hover:underline">{mostrarTelefono(r.cliente.telefono)}</a></>}
                 </p>
               </li>
             ))}

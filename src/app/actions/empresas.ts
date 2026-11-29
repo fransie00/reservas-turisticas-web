@@ -25,6 +25,7 @@ export async function guardarEmpresa(
     ciudad: texto(formData, "ciudad"),
     direccion: texto(formData, "direccion"),
     descripcion: texto(formData, "descripcion"),
+    telefono: texto(formData, "telefono"),
   };
 
   const res = await apiFetch<EmpresaPrivada>("/empresas/mi-empresa", {
@@ -39,6 +40,7 @@ export async function guardarEmpresa(
   if (!res.ok) return { errors: res.messages, values };
 
   revalidatePath("/dashboard/empresa/perfil");
+  revalidatePath("/perfil");
   return { message: "Perfil guardado correctamente", values };
 }
 
