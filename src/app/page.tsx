@@ -23,7 +23,7 @@ const pasos = [
   },
   {
     titulo: "Recibe respuesta",
-    texto: "La empresa acepta o rechaza tu solicitud y te avisa. Sigues el estado desde tu historial.",
+    texto: "La empresa acepta o rechaza tu solicitud. Sigues el estado desde Mis reservas.",
   },
 ];
 
@@ -34,7 +34,7 @@ const beneficios = [
       "Catálogo único de empresas verificadas",
       "Solicitud de reserva con cantidad de personas y notas",
       "Historial y estado de cada reserva",
-      "Avisos cuando la empresa responde",
+      "Motivo visible si la empresa rechaza tu solicitud",
     ],
   },
   {
@@ -72,12 +72,8 @@ export default function Home() {
         />
 
         <div className="mx-auto flex w-full max-w-6xl flex-col items-center px-6 py-24 text-center text-white sm:py-36">
-          <span className="rounded-full border border-white/30 bg-black/25 px-3 py-1 text-xs font-medium text-white backdrop-blur">
-            MVP en desarrollo
-          </span>
-          <h1 className="mt-6 max-w-3xl text-4xl font-bold tracking-tight [text-shadow:0_2px_16px_rgb(0_0_0/0.4)] sm:text-6xl">
-            Reserva experiencias turísticas{" "}
-            <span className="text-orange-300">sin vueltas</span>
+          <h1 className="max-w-3xl text-4xl font-bold tracking-tight [text-shadow:0_2px_16px_rgb(0_0_0/0.4)] sm:text-6xl">
+            Reserva experiencias turísticas
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-cafe-100 [text-shadow:0_1px_8px_rgb(0_0_0/0.4)]">
             Conectamos a turistas con empresas verificadas para agendar actividades
@@ -174,7 +170,7 @@ export default function Home() {
       </section>
 
       <footer className="border-t border-cafe-200 px-6 py-8 text-center text-sm text-cafe-500 dark:border-cafe-800">
-        <p>Explora · Proyecto MVP</p>
+        <p>Explora</p>
         <p className="mt-1 text-xs">
           Foto de portada: playa Los Corsarios, La Puntilla, San Antonio (Chile), por Mario López,{" "}
           <a
