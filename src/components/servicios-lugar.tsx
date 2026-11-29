@@ -15,6 +15,7 @@ export function ServiciosLugar({ servicios, detallado = false }: { servicios: Se
       {servicios.map((s) => (
         <li key={s.id} className="rounded-lg border border-cafe-200 p-4 dark:border-cafe-800">
           <h3 className="font-semibold">{s.nombre}</h3>
+          {s.tipo && <p className="text-sm font-medium text-accent">{s.tipo}</p>}
           {detallado && <p className="text-sm text-cafe-500">{formatoDuracion(s.duracion_minutos)}</p>}
           <p className="mt-2 whitespace-pre-line text-sm">{s.descripcion}</p>
           <p className="mt-2 text-sm font-semibold text-accent">{textoValorReferencial(s.precio)}</p>

@@ -44,7 +44,7 @@ async function MisServicios() {
             <li key={s.id} className="flex flex-wrap items-center gap-4 rounded-lg border border-cafe-200 p-4 dark:border-cafe-800">
               <div className="min-w-48 flex-1">
                 <p className="font-semibold">{s.nombre}</p>
-                <p className="text-sm text-cafe-500">{s.lugar.nombre} · {formatoDuracion(s.duracion_minutos)} · {formatoPrecio(s.precio)}</p>
+                <p className="text-sm text-cafe-500">{s.tipo ?? "Sin tipo"} · {s.lugar.nombre} · {formatoDuracion(s.duracion_minutos)} · {formatoPrecio(s.precio)}</p>
                 {!s.lugar.activo && (
                   <p className="text-sm text-red-700 dark:text-red-300">El lugar fue eliminado: edita el servicio para asignarle otro.</p>
                 )}

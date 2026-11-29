@@ -46,6 +46,8 @@ export type EstadoServicio = "disponible" | "pausado" | "cancelado";
 interface ServicioBase {
   id: number;
   nombre: string;
+  /** null en servicios creados antes de existir el campo */
+  tipo: string | null;
   descripcion: string;
   duracion_minutos: number;
   /** Pesos chilenos */

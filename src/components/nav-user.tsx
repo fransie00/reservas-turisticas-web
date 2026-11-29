@@ -2,7 +2,9 @@ import Link from "next/link";
 import { logout } from "@/app/actions/auth";
 import { getCurrentUser } from "@/lib/dal";
 import { obtenerMiEmpresa } from "@/lib/empresas";
+import { listarTiposRegistrados } from "@/lib/lugares";
 import type { Usuario } from "@/lib/types";
+import { FiltroTipoServicio } from "./filtro-tipo-servicio";
 
 const pildora = "rounded-full border border-cafe-200 px-4 py-2 font-medium hover:border-primary dark:border-cafe-800";
 
@@ -21,11 +23,13 @@ export async function NavUser() {
   }
 
   if (user.rol === "cliente") {
+    const tipos = await listarTiposRegistrados();
     return (
       <Barra user={user}>
         <Link href="/lugares" className={pildora}>Inicio</Link>
         <Link href="/dashboard/cliente/empresas" className={pildora}>Empresas turísticas</Link>
         <Link href="/dashboard/cliente/reservas" className={pildora}>Mis reservas</Link>
+        <FiltroTipoServicio registrados={tipos} />
       </Barra>
     );
   }
