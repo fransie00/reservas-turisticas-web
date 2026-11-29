@@ -69,6 +69,41 @@ export async function register(
   redirect(DASHBOARD_POR_ROL[res.data.usuario.rol]);
 }
 
+/** Pide el correo con el enlace de recuperación. */
+export async function olvidePassword(
+  _prev: FormState | undefined,
+  formData: FormData,
+): Promise<FormState> {
+  const email = texto(formData, "email");
+  const res = await apiFetch<{ message: string }>("/auth/olvide-password", {
+    method: "POST",
+    body: { email },
+  });
+  if (!res.ok) return { errors: res.messages, values: { email } };
+  return { message: res.data.message };
+}
+
+export async function restablecerPassword(
+  _prev: FormState | undefined,
+  formData: FormData,
+): Promise<FormState> {
+  const token = texto(formData, "token");
+  const password = String(formData.get("password") ?? "");
+  if (password !== String(formData.get("confirmar") ?? "")) {
+    return { errors: ["Las contraseñas no coinciden"] };
+  }
+
+  const res = await apiFetch<{ message: string }>("/auth/restablecer-password", {
+    method: "POST",
+    body: { token, password },
+  });
+  if (!res.ok) return { errors: res.messages };
+
+  // La API ya no acepta las sesiones anteriores.
+  await deleteSession();
+  redirect("/login?restablecida=1");
+}
+
 /** Edita el teléfono desde "Mi perfil". Vacío lo borra. */
 export async function actualizarPerfil(
   _prev: FormState | undefined,

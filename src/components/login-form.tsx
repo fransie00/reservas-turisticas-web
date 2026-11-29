@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { login } from "@/app/actions/auth";
 import { Field, FormErrors, SubmitButton } from "./form-ui";
@@ -25,6 +26,9 @@ export function LoginForm() {
         autoComplete="current-password"
         required
       />
+      <Link href="/olvide-password" className="self-end text-sm text-accent hover:underline">
+        ¿Olvidaste tu contraseña?
+      </Link>
       <SubmitButton pending={pending}>Iniciar sesión</SubmitButton>
     </form>
   );
