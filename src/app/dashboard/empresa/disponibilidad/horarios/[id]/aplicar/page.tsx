@@ -38,7 +38,7 @@ async function Aplicar({ params, searchParams }: Pick<Props, "params" | "searchP
 
   return (
     <div className="flex flex-col gap-4">
-      <Volver href={`/dashboard/empresa/disponibilidad/horarios${filtroServicio(servicio).consulta}`}>Volver a horarios</Volver>
+      <Volver href={`/dashboard/empresa/disponibilidad/horarios${filtroServicio(servicio).consulta}`} />
       <div>
         <h1 className="text-2xl font-bold">Publicar “{horario.nombre}”</h1>
         <ul className="text-sm text-cafe-600 dark:text-cafe-400">

@@ -14,7 +14,7 @@ export default function EmpresasClientePage({ searchParams }: PageProps<"/dashbo
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <Volver href="/lugares">Volver al catálogo</Volver>
+        <Volver href="/lugares" />
         <h1 className="mt-2 text-2xl font-bold">Empresas turísticas</h1>
         <p className="text-cafe-600 dark:text-cafe-400">Elige una empresa para ver sus lugares y servicios.</p>
       </div>

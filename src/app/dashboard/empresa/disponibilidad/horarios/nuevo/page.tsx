@@ -31,7 +31,7 @@ async function Nuevo({ searchParams }: { searchParams: Promise<{ copia?: string 
 
   return (
     <div className="flex flex-col gap-4">
-      <Volver href={`/dashboard/empresa/disponibilidad/horarios${filtroServicio(servicio).consulta}`}>Volver a horarios</Volver>
+      <Volver href={`/dashboard/empresa/disponibilidad/horarios${filtroServicio(servicio).consulta}`} />
       <h1 className="text-2xl font-bold">{original ? "Duplicar horario" : "Nuevo horario"}</h1>
       <HorarioForm
         key={`${original?.id ?? "nuevo"}-${suelta?.servicio.id}-${servicio}`}

@@ -1,10 +1,10 @@
-import Link from "next/link";
 import { Suspense } from "react";
 import { ReservaForm } from "@/components/reserva-form";
 import { DashboardCargando } from "@/components/role-dashboard";
 import { listarDisponibilidad } from "@/lib/disponibilidad";
 import { hoyEnChile } from "@/lib/formato";
 import { obtenerLugar } from "@/lib/lugares";
+import { Volver } from "@/components/volver";
 
 export const metadata = { title: "Reservar" };
 
@@ -24,7 +24,7 @@ async function Reservar({ params }: { params: Promise<{ id: string }> }) {
   const res = await obtenerLugar((await params).id);
   if (!res.ok) return <p role="alert" className={error}>No se pudo cargar el lugar: {res.error}</p>;
   const l = res.data;
-  const volver = <Link href={`/lugares/${l.id}`} className="text-sm text-accent hover:underline">← Volver al lugar</Link>;
+  const volver = <Volver href={`/lugares/${l.id}`} />;
 
   const disponibilidad = await listarDisponibilidad(l.id);
   const { servicios } = l;

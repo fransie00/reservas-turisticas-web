@@ -3,6 +3,7 @@ import { DashboardCargando } from "@/components/role-dashboard";
 import { ServicioForm } from "@/components/servicio-form";
 import { listarMisLugares, verificarEmpresaAprobada } from "@/lib/lugares";
 import { obtenerMiServicio } from "@/lib/servicios";
+import { Volver } from "@/components/volver";
 
 export const metadata = { title: "Editar servicio" };
 
@@ -23,6 +24,7 @@ async function EditarServicio({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <div className="flex flex-col gap-6">
+      <Volver href="/dashboard/empresa/servicios" />
       <h1 className="text-2xl font-bold">Editar servicio</h1>
       {!servicio.ok ? (
         <p role="alert" className="text-sm text-red-700 dark:text-red-300">No se pudo cargar el servicio: {servicio.error}</p>

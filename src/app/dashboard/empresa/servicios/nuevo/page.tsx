@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { DashboardCargando } from "@/components/role-dashboard";
 import { ServicioForm } from "@/components/servicio-form";
 import { listarMisLugares, verificarEmpresaAprobada } from "@/lib/lugares";
+import { Volver } from "@/components/volver";
 
 export const metadata = { title: "Nuevo servicio" };
 
@@ -20,6 +21,7 @@ async function NuevoServicio() {
 
   return (
     <div className="flex flex-col gap-6">
+      <Volver href="/dashboard/empresa/servicios" />
       <h1 className="text-2xl font-bold">Nuevo servicio</h1>
       {!lugares.ok ? (
         <p role="alert" className="text-sm text-red-700 dark:text-red-300">No se pudieron cargar tus lugares: {lugares.error}</p>
