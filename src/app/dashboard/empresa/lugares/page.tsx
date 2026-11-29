@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { EliminarLugar } from "@/components/eliminar-lugar";
 import { DashboardCargando } from "@/components/role-dashboard";
 import { listarMisLugares, verificarEmpresaAprobada } from "@/lib/lugares";
+import { Volver } from "@/components/volver";
 
 export const metadata = { title: "Lugares turísticos" };
 
@@ -21,7 +22,7 @@ async function MisLugares() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <Link href="/dashboard/empresa" className="text-sm text-accent hover:underline">← Volver al panel</Link>
+        <Volver href="/dashboard/empresa" />
         <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-2xl font-bold">Lugares turísticos</h1>
           <Link href="/dashboard/empresa/lugares/nuevo" className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-hover">

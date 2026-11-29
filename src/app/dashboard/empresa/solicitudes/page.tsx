@@ -27,7 +27,7 @@ async function Solicitudes() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <Volver href="/dashboard/empresa">Volver al panel</Volver>
+        <Volver href="/dashboard/empresa" />
         <h1 className="mt-2 text-2xl font-bold">Solicitudes</h1>
         <p className="text-cafe-600 dark:text-cafe-400">Reservas que han hecho tus clientes. Las pendientes aparecen primero.</p>
       </div>

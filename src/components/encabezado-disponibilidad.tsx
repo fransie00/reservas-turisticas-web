@@ -12,9 +12,9 @@ export function EncabezadoDisponibilidad({ activa }: { activa: (typeof PESTANAS)
   return (
     <div>
       {activa === "resumen" ? (
-        <Volver href="/dashboard/empresa">Volver al panel</Volver>
+        <Volver href="/dashboard/empresa" />
       ) : (
-        <Volver href={BASE}>Volver al resumen</Volver>
+        <Volver href={BASE} />
       )}
       <h1 className="mt-2 text-2xl font-bold">Disponibilidad</h1>
       <nav aria-label="Disponibilidad" className="mt-3 flex flex-wrap gap-5 border-b border-cafe-200 text-sm dark:border-cafe-800">

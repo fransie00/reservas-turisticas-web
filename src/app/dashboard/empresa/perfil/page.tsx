@@ -1,9 +1,9 @@
-import Link from "next/link";
 import { Suspense } from "react";
 import { EmpresaForm } from "@/components/empresa-form";
 import { DashboardCargando } from "@/components/role-dashboard";
 import { verifyRole } from "@/lib/dal";
 import { obtenerMiEmpresa } from "@/lib/empresas";
+import { Volver } from "@/components/volver";
 
 export const metadata = { title: "Perfil de la empresa" };
 
@@ -22,9 +22,7 @@ async function PerfilEmpresa() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <Link href="/dashboard/empresa" className="text-sm text-accent hover:underline">
-          ← Volver al panel
-        </Link>
+        <Volver href="/dashboard/empresa" />
         <h1 className="mt-2 text-2xl font-bold">Perfil de la empresa</h1>
       </div>
 

@@ -1,9 +1,9 @@
-import Link from "next/link";
 import { Suspense } from "react";
 import { cambiarVerificacion } from "@/app/actions/empresas";
 import { DashboardCargando } from "@/components/role-dashboard";
 import { verifyRole } from "@/lib/dal";
 import { listarTodasLasEmpresas } from "@/lib/empresas";
+import { Volver } from "@/components/volver";
 
 export const metadata = { title: "Aprobación de empresas" };
 
@@ -23,9 +23,7 @@ async function ListadoAdmin() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <Link href="/dashboard/admin" className="text-sm text-accent hover:underline">
-          ← Volver al panel
-        </Link>
+        <Volver href="/dashboard/admin" />
         <h1 className="mt-2 text-2xl font-bold">Aprobación de empresas</h1>
         <p className="text-cafe-600 dark:text-cafe-400">Solo las empresas aprobadas pueden usar la plataforma y aparecen en el catálogo.</p>
       </div>

@@ -40,7 +40,7 @@ async function Eliminar({ params, searchParams }: Pick<Props, "params" | "search
 
   return (
     <div className="flex flex-col gap-4">
-      <Volver href={volver}>Volver a horarios</Volver>
+      <Volver href={volver} />
       <h1 className="text-2xl font-bold">Eliminar “{i.nombre}”</h1>
       <ul className={`${tarjeta} list-inside list-disc text-sm`}>
         <li>Salidas futuras sin reservas que se eliminan: {i.salidas_a_eliminar}</li>

@@ -1,17 +1,17 @@
-import Link from "next/link";
 import { Suspense } from "react";
 import { BOTON_RESERVAR } from "@/components/estilos";
 import { ReservaModal } from "@/components/reserva-modal";
 import { DashboardCargando } from "@/components/role-dashboard";
 import { Contacto, ServiciosLugar } from "@/components/servicios-lugar";
 import { obtenerLugar } from "@/lib/lugares";
+import { Volver } from "@/components/volver";
 
 export const metadata = { title: "Lugar turístico" };
 
 export default function LugarPage({ params }: PageProps<"/lugares/[id]">) {
   return (
     <main className="mx-auto w-full max-w-4xl flex-1 p-6">
-      <Link href="/lugares" className="text-sm text-accent hover:underline">← Todos los lugares</Link>
+      <Volver href="/lugares" />
       <Suspense fallback={<DashboardCargando />}>
         <Detalle params={params} />
       </Suspense>

@@ -28,7 +28,7 @@ async function Editar({ params, searchParams }: { params: Promise<{ id: string }
 
   return (
     <div className="flex flex-col gap-4">
-      <Volver href={`/dashboard/empresa/disponibilidad/horarios${filtroServicio(servicio).consulta}`}>Volver a horarios</Volver>
+      <Volver href={`/dashboard/empresa/disponibilidad/horarios${filtroServicio(servicio).consulta}`} />
       <h1 className="text-2xl font-bold">Editar horario</h1>
       <p role="note" className="rounded-md bg-accent-soft px-3 py-2 text-sm text-accent-soft-fg">
         Los cambios no modifican los bloques que ya publicaste. Se usan la próxima vez que apliques este horario.

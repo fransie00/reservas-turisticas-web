@@ -11,7 +11,7 @@ export const metadata = { title: "Empresa turística" };
 export default function EmpresaClientePage({ params }: PageProps<"/dashboard/cliente/empresas/[id]">) {
   return (
     <div className="flex flex-col gap-6">
-      <Volver href="/dashboard/cliente/empresas">Ver todas las empresas</Volver>
+      <Volver href="/dashboard/cliente/empresas" />
       <Suspense fallback={<DashboardCargando />}>
         <EmpresaSeleccionada params={params} />
       </Suspense>
