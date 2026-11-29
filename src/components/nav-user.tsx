@@ -72,18 +72,9 @@ function Barra({ user, children }: { user: Usuario; children: React.ReactNode })
         </span>
         Mi perfil
       </Link>
-      {user.rol === "cliente" && <Pronto>Notificaciones</Pronto>}
       <form action={logout}>
         <button type="submit" className="px-2 text-cafe-600 hover:underline dark:text-cafe-400">Cerrar sesión</button>
       </form>
     </nav>
-  );
-}
-
-function Pronto({ children }: { children: React.ReactNode }) {
-  return (
-    <button type="button" disabled title="Próximamente" className="cursor-not-allowed rounded-full border border-dashed border-cafe-300 px-4 py-2 text-cafe-500 dark:border-cafe-700">
-      {children} <span className="text-xs">(pronto)</span>
-    </button>
   );
 }
