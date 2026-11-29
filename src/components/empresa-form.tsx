@@ -3,9 +3,10 @@
 import { useActionState } from "react";
 import { guardarEmpresa } from "@/app/actions/empresas";
 import type { EmpresaPrivada } from "@/lib/types";
+import { CampoTelefono } from "./campo-telefono";
 import { Field, FormErrors, SubmitButton } from "./form-ui";
 
-export function EmpresaForm({ empresa }: { empresa: EmpresaPrivada | null }) {
+export function EmpresaForm({ empresa, telefono }: { empresa: EmpresaPrivada | null; telefono: string | null }) {
   const [state, action, pending] = useActionState(guardarEmpresa, undefined);
   const v = state?.values ?? {
     rut: empresa?.rut ?? "",
@@ -14,6 +15,7 @@ export function EmpresaForm({ empresa }: { empresa: EmpresaPrivada | null }) {
     ciudad: empresa?.ciudad ?? "",
     direccion: empresa?.direccion ?? "",
     descripcion: empresa?.descripcion ?? "",
+    telefono: telefono ?? "",
   };
 
   return (
@@ -29,6 +31,7 @@ export function EmpresaForm({ empresa }: { empresa: EmpresaPrivada | null }) {
       <Field id="categoria" label="Categoría" placeholder="Aventura, gastronomía, cultura…" defaultValue={v.categoria} required />
       <Field id="ciudad" label="Ciudad" defaultValue={v.ciudad} required />
       <Field id="direccion" label="Dirección (opcional)" defaultValue={v.direccion} />
+      <CampoTelefono label="Teléfono de contacto (opcional)" defaultValue={v.telefono} ayuda="Es el que ven los clientes en el catálogo y el mismo de «Mi perfil»." />
       <div className="flex flex-col gap-1">
         <label htmlFor="descripcion" className="text-sm font-medium">Descripción (opcional)</label>
         <textarea

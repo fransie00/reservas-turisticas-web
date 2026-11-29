@@ -34,7 +34,7 @@ export async function guardarLugar(
   if (id !== null && !Number.isInteger(id)) return { errors: ["Lugar no válido"] };
 
   const cuerpo = new FormData();
-  for (const campo of ["nombre", "descripcion", "direccion", "ciudad", "capacidad"]) {
+  for (const campo of ["nombre", "descripcion", "direccion", "ciudad", "capacidad", "telefono"]) {
     cuerpo.set(campo, String(formData.get(campo) ?? "").trim());
   }
 

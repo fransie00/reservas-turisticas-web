@@ -1,5 +1,6 @@
 import { formatoDuracion, textoValorReferencial } from "@/lib/formato";
 import { agruparSalidas, nombrarDias } from "@/lib/horarios";
+import { mostrarTelefono } from "@/lib/telefono";
 import type { LugarDetalle, ServicioPublico } from "@/lib/types";
 
 /**
@@ -40,7 +41,7 @@ export function Contacto({ contacto: { telefono, email } }: { contacto: LugarDet
     <ul>
       <li>
         {telefono ? (
-          <a href={`tel:${telefono.replace(/\s/g, "")}`} className="hover:underline">{telefono}</a>
+          <a href={`tel:${telefono.replace(/\s/g, "")}`} className="hover:underline">{mostrarTelefono(telefono)}</a>
         ) : (
           <span className="text-cafe-500">Teléfono no informado</span>
         )}

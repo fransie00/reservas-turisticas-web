@@ -1,10 +1,11 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { apiFetch } from "@/lib/api";
 import { DASHBOARD_POR_ROL } from "@/lib/roles";
-import { createSession, deleteSession } from "@/lib/session";
-import type { AuthResponse } from "@/lib/types";
+import { createSession, deleteSession, getSessionToken } from "@/lib/session";
+import type { AuthResponse, Usuario } from "@/lib/types";
 
 export interface FormState {
   errors?: string[];
@@ -66,6 +67,23 @@ export async function register(
 
   await createSession(res.data.access_token);
   redirect(DASHBOARD_POR_ROL[res.data.usuario.rol]);
+}
+
+/** Edita el teléfono desde "Mi perfil". Vacío lo borra. */
+export async function actualizarPerfil(
+  _prev: FormState | undefined,
+  formData: FormData,
+): Promise<FormState> {
+  const token = await getSessionToken();
+  if (!token) redirect("/login");
+
+  const values = { telefono: texto(formData, "telefono") };
+  const res = await apiFetch<Usuario>("/auth/profile", { method: "PATCH", token, body: values });
+  if (!res.ok) return { errors: res.messages, values };
+
+  revalidatePath("/perfil");
+  revalidatePath("/dashboard/empresa/perfil");
+  return { message: "Teléfono guardado", values: { telefono: res.data.telefono ?? "" } };
 }
 
 export async function logout(): Promise<void> {

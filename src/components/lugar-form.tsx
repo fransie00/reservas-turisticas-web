@@ -4,6 +4,7 @@ import Link from "next/link";
 import { startTransition, useActionState, useState } from "react";
 import { guardarLugar } from "@/app/actions/lugares";
 import type { Lugar } from "@/lib/types";
+import { CampoTelefono } from "./campo-telefono";
 import { Field, FormErrors, SubmitButton } from "./form-ui";
 
 const MAX_IMAGENES = 5;
@@ -47,6 +48,7 @@ export function LugarForm({ lugar }: { lugar?: Lugar }) {
       <Field id="direccion" label="Dirección" defaultValue={lugar?.direccion} maxLength={200} required />
       <Field id="ciudad" label="Ciudad" defaultValue={lugar?.ciudad} maxLength={80} required />
       <Field id="capacidad" label="Capacidad (cupos)" type="number" min={1} max={10000} defaultValue={lugar?.capacidad} required />
+      <CampoTelefono label="Teléfono del lugar (opcional)" defaultValue={lugar?.telefono} ayuda="Si lo dejas vacío, se muestra el teléfono de la empresa." />
 
       {lugar && lugar.imagenes.length > 0 && (
         <fieldset>
