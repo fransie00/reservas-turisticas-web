@@ -29,8 +29,9 @@ export function RegisterForm() {
         </select>
         <p className="text-xs text-cafe-500">Las cuentas de empresa requieren la aprobación de un administrador.</p>
       </div>
-      <Field id="password" label="Contraseña (mínimo 8 caracteres)" type="password" autoComplete="new-password" minLength={8} required />
-      <Field id="confirmar" label="Confirmar contraseña" type="password" autoComplete="new-password" minLength={8} required />
+      <Field id="password" label="Contraseña (mínimo 10 caracteres)" type="password" autoComplete="new-password" minLength={10} required />
+      <p className="-mt-2 text-xs text-cafe-500">Evita contraseñas comunes, como «password123». Una frase larga funciona bien.</p>
+      <Field id="confirmar" label="Confirmar contraseña" type="password" autoComplete="new-password" minLength={10} required />
       <SubmitButton pending={pending}>Crear cuenta</SubmitButton>
     </form>
   );
