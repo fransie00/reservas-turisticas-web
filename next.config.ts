@@ -19,7 +19,7 @@ const politicaDeContenido = [
   "frame-ancestors 'none'",
 ].join("; ");
 
-/** Cabeceras de seguridad (OWASP A02). */
+/** Cabeceras de seguridad (OWASP A6:2017). */
 const cabecerasDeSeguridad = [
   { key: "Content-Security-Policy", value: politicaDeContenido },
   { key: "X-Frame-Options", value: "DENY" },
