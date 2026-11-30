@@ -9,6 +9,9 @@ import type { Acompanante, Reserva, ServicioPublico } from "@/lib/types";
 import { Calendario } from "./calendario";
 import { Field, FormErrors } from "./form-ui";
 
+/** El mismo máximo que aplica la API, que además suma las reservas anteriores en ese horario. */
+const MAX_CUPOS = 5;
+
 const control =
   "rounded-md border border-cafe-300 bg-background px-3 py-2 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary dark:border-cafe-700";
 
@@ -67,10 +70,14 @@ export function ReservaForm({
   const cantidad = Number(personas);
   const cantidadValida = Number.isInteger(cantidad) && cantidad >= 1;
   const alcanzan = !elegido || cantidad <= elegido.cupos_disponibles;
-  const valido = elegido !== undefined && cantidadValida && alcanzan;
+  const dentroDelMaximo = !cantidadValida || cantidad <= MAX_CUPOS;
+  const valido = elegido !== undefined && cantidadValida && alcanzan && dentroDelMaximo;
 
-  // Se limita a los cupos para no dibujar miles de bloques si se escribe un número enorme.
-  const maximo = elegido?.cupos_disponibles ?? Math.max(1, ...vista.bloques.map((b) => b.cupos_disponibles));
+  // Se limita para no dibujar miles de bloques si se escribe un número enorme.
+  const maximo = Math.min(
+    MAX_CUPOS,
+    elegido?.cupos_disponibles ?? Math.max(1, ...vista.bloques.map((b) => b.cupos_disponibles)),
+  );
   const bloquesAcompanantes = Array.from(
     { length: cantidadValida ? Math.min(cantidad, maximo) - 1 : 0 },
     (_, i) => acompanantes[i] ?? { nombre_completo: "", rut: "" },
@@ -106,6 +113,8 @@ export function ReservaForm({
         ? "Elige un horario disponible."
         : !cantidadValida
           ? "Indica cuántas personas asistirán."
+          : !dentroDelMaximo
+            ? `Puedes reservar como máximo ${MAX_CUPOS} cupos por salida.`
           : !alcanzan
             ? `Ese horario solo tiene ${elegido.cupos_disponibles} cupos.`
             : undefined;
@@ -200,8 +209,9 @@ export function ReservaForm({
           )}
 
           <div className="max-w-40">
-            <Field id="cantidad_personas" label="Personas" type="number" min={1} max={elegido?.cupos_disponibles} step={1} value={personas} onChange={(e) => setPersonas(e.target.value)} required />
+            <Field id="cantidad_personas" label="Personas" type="number" min={1} max={maximo} step={1} value={personas} onChange={(e) => setPersonas(e.target.value)} required />
           </div>
+          <p className="-mt-3 text-xs text-cafe-500">Máximo {MAX_CUPOS} cupos por persona en cada horario.</p>
           {bloquesAcompanantes.map((a, i) => (
             <fieldset key={i} className="flex flex-col gap-3 rounded-lg border border-cafe-300 p-3 dark:border-cafe-700">
               <legend className="px-1 text-sm font-semibold">Acompañante {i + 1}</legend>
