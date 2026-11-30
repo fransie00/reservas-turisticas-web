@@ -35,9 +35,9 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: cabecerasDeSeguridad }];
   },
-  // El optimizador solo procesa las imágenes fijas de la web: guarda copias, y las fotos subidas
-  // por las empresas deben dejar de verse apenas se les quita la aprobación (OWASP A01).
-  images: { localPatterns: [{ pathname: "/images/**", search: "" }] },
+  // Sin optimizador de imágenes (OWASP A6:2017): la ruta /_next/image deja de existir, así hay menos
+  // superficie expuesta. Tampoco guarda copias de las fotos de empresas a las que se quita la aprobación.
+  images: { unoptimized: true },
   // Las imágenes las guarda la API; se sirven desde el mismo origen de la web.
   async rewrites() {
     const api = process.env.API_URL ?? "http://localhost:3000";
