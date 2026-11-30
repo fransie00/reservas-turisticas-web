@@ -26,8 +26,11 @@ export function EmpresaForm({ empresa, telefono }: { empresa: EmpresaPrivada | n
           {state.message}
         </p>
       )}
-      <Field id="nombre_comercial" label="Nombre comercial" defaultValue={v.nombre_comercial} required />
+      <Field id="nombre_comercial" label="Nombre comercial" defaultValue={v.nombre_comercial} readOnly={empresa?.verificada} required />
       <Field id="rut" label="RUT de la empresa" placeholder="76543210-3" defaultValue={v.rut} readOnly={empresa?.verificada} required />
+      {empresa?.verificada && (
+        <p className="-mt-2 text-xs text-cafe-500">Tu empresa está aprobada: el nombre y el RUT ya no se pueden cambiar.</p>
+      )}
       <Field id="categoria" label="Categoría" placeholder="Aventura, gastronomía, cultura…" defaultValue={v.categoria} required />
       <Field id="ciudad" label="Ciudad" defaultValue={v.ciudad} required />
       <Field id="direccion" label="Dirección (opcional)" defaultValue={v.direccion} />
