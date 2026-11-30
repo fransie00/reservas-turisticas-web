@@ -122,6 +122,9 @@ export async function actualizarPerfil(
 }
 
 export async function logout(): Promise<void> {
+  // La API invalida el token; la cookie se borra aunque la API no responda.
+  const token = await getSessionToken();
+  if (token) await apiFetch("/auth/logout", { method: "POST", token });
   await deleteSession();
   redirect("/login");
 }
