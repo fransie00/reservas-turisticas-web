@@ -11,8 +11,9 @@ export function RestablecerPasswordForm({ token }: { token: string }) {
     <form action={action} className="flex flex-col gap-4">
       <FormErrors errors={state?.errors} />
       <input type="hidden" name="token" value={token} />
-      <Field id="password" label="Contraseña nueva (mínimo 8 caracteres)" type="password" autoComplete="new-password" minLength={8} maxLength={72} required />
-      <Field id="confirmar" label="Confirmar contraseña" type="password" autoComplete="new-password" minLength={8} maxLength={72} required />
+      <Field id="password" label="Contraseña nueva (mínimo 10 caracteres)" type="password" autoComplete="new-password" minLength={10} maxLength={72} required />
+      <p className="-mt-2 text-xs text-cafe-500">Evita contraseñas comunes, como «password123». Una frase larga funciona bien.</p>
+      <Field id="confirmar" label="Confirmar contraseña" type="password" autoComplete="new-password" minLength={10} maxLength={72} required />
       <SubmitButton pending={pending}>Guardar contraseña</SubmitButton>
     </form>
   );
