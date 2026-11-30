@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { startTransition, useActionState, useState } from "react";
 import { guardarLugar } from "@/app/actions/lugares";
+import { reducirImagenes } from "@/lib/imagenes";
 import type { Lugar } from "@/lib/types";
 import { CampoTelefono } from "./campo-telefono";
 import { Field, FormErrors, SubmitButton } from "./form-ui";
@@ -19,9 +20,10 @@ export function LugarForm({ lugar }: { lugar?: Lugar }) {
     undefined,
   );
   const [errorImagenes, setErrorImagenes] = useState<string>();
+  const [preparando, setPreparando] = useState(false);
 
   /** Se envía a mano para que React no vacíe el formulario cuando la API responde con errores. */
-  function enviar(e: React.FormEvent<HTMLFormElement>) {
+  async function enviar(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const datos = new FormData(e.currentTarget);
     const nuevas = datos
@@ -35,7 +37,19 @@ export function LugarForm({ lugar }: { lugar?: Lugar }) {
     else if (total > MAX_IMAGENES) error = `Máximo ${MAX_IMAGENES} imágenes por lugar`;
     else if (nuevas.some((a) => a.size > MAX_BYTES)) error = "Cada imagen puede pesar como máximo 5 MB";
     setErrorImagenes(error);
-    if (!error) startTransition(() => action(datos));
+    if (error) return;
+
+    setPreparando(true);
+    try {
+      const reducidas = await reducirImagenes(nuevas);
+      datos.delete("imagenes");
+      for (const foto of reducidas) datos.append("imagenes", foto);
+      startTransition(() => action(datos));
+    } catch {
+      setErrorImagenes("No se pudo preparar una de las imágenes. Revisa que no esté dañada.");
+    } finally {
+      setPreparando(false);
+    }
   }
 
   return (
@@ -76,7 +90,7 @@ export function LugarForm({ lugar }: { lugar?: Lugar }) {
 
       <FormErrors errors={errorImagenes ? [errorImagenes] : state?.errors} />
       <div className="flex items-center gap-4">
-        <SubmitButton pending={pending}>{lugar ? "Guardar cambios" : "Crear lugar"}</SubmitButton>
+        <SubmitButton pending={pending || preparando}>{lugar ? "Guardar cambios" : "Crear lugar"}</SubmitButton>
         <Link href="/dashboard/empresa/lugares" className="text-sm hover:underline">Cancelar</Link>
       </div>
     </form>
