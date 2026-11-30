@@ -31,11 +31,8 @@ export async function guardarEmpresa(
   const res = await apiFetch<EmpresaPrivada>("/empresas/mi-empresa", {
     method: "PUT",
     token,
-    body: {
-      ...values,
-      direccion: values.direccion || undefined,
-      descripcion: values.descripcion || undefined,
-    },
+    // Los campos vacíos se envían igual: así la API borra el dato anterior.
+    body: values,
   });
   if (!res.ok) return { errors: res.messages, values };
 

@@ -32,6 +32,15 @@ async function EmpresaSeleccionada({ params }: { params: Promise<{ id: string }>
       <div>
         <p className="text-sm text-cafe-500">Empresa seleccionada</p>
         <h1 className="text-2xl font-bold">{empresa.data.nombre_comercial}</h1>
+        <span className="mt-2 inline-block rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent-soft-fg">
+          {empresa.data.categoria}
+        </span>
+        <p className="mt-2 text-sm text-cafe-500">
+          {[empresa.data.direccion, empresa.data.ciudad].filter(Boolean).join(", ")}
+        </p>
+        {empresa.data.descripcion && (
+          <p className="mt-2 text-sm text-cafe-600 dark:text-cafe-400">{empresa.data.descripcion}</p>
+        )}
       </div>
       {!lugares.ok ? (
         <p role="alert" className="text-sm text-red-700 dark:text-red-300">No se pudieron cargar sus lugares: {lugares.error}</p>
